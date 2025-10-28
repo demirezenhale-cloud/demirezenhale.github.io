@@ -2,14 +2,14 @@
     const URL = "my_model/";
 
     const sounds = {
-        "arm": new Audio("my_sounds/keepgoing.mp3"),
+        "arm": new Audio("my_sounds/Imagine-Dragons-Believer-_Official-Music-Video_.mp3"),
         "armen": new Audio("my_sounds/keepgoing.mp3"),
         "recht": new Audio("my_sounds/deep-tiger-growl-rumble-predator-sfx-337217.mp3")
     };
 
     const images = {
-        "arm": "my_images/kaplankuyruğukullanılacak.png",
-        "armen": "my_images/kaplankuyruğukullanılacak.png",
+        "arm": "my_images/müzik logo.png",
+        "armen": "my_images/cheetah-running-drawing-30734475.webp2.png",
         "recht": "my_images/kaplankuyruğukullanılacak.png",
         "Neutral": "my_images/boşsayfa.png",
         };
@@ -29,6 +29,11 @@
     const imageDiv = document.getElementById("image-display");
     const predictionDiv = document.getElementById("prediction");
 
+    document.getElementById("startCam").addEventListener("click", initWebcam);
+
+    async function initWebcam() {
+
+    
     // --- Initialize webcam ---
     try {
         webcam = new tmPose.Webcam(400, 300, true, { facingMode: "user" });
@@ -54,13 +59,7 @@
     }
 
     // --- Main loop ---
-    async function loop() {
-        webcam.update();
-        if (model) await predict();
-        requestAnimationFrame(loop);
-    }
-
-    async function predict() {
+    
         try {
             const { pose, posenetOutput } = await model.estimatePose(webcam.canvas);
             if (!pose || !posenetOutput) return;

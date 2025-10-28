@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../my_images"
+		},
+		{
+			"path": "../my_model"
+		}
+	]
+}
